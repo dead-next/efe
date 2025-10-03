@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dünyanın En Eğlenceli Brat Sitesi</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100%;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ff66cc, #ff99ff);
+      color: white;
+    }
+
+    /* Arka planda EFE yazısı */
+    .efe {
+      position: absolute;
+      font-size: 10vw;
+      font-weight: bold;
+      opacity: 0.1;
+      color: hsl(calc(360 * var(--hue)), 100%, 50%);
+      animation: float linear infinite;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from { transform: translateY(110vh) rotate(0deg); }
+      to { transform: translateY(-120vh) rotate(720deg); }
+    }
+
+    /* Ortadaki alan */
+    #center {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #center h1 {
+      font-size: 8vw;
+      animation: bounce 2s infinite;
+      color: yellow;
+      text-shadow: 3px 3px 8px black;
+      margin-bottom: 20px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .joke {
+      font-size: 5vw;
+      background: rgba(0,0,0,0.3);
+      padding: 15px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      max-width: 90%;
+    }
+
+    .joke:hover {
+      transform: rotate(-3deg) scale(1.05);
+      background: rgba(255,255,255,0.3);
+    }
+
+    @media(min-width: 768px) {
+      #center h1 { font-size: 3em; }
+      .joke { font-size: 1.5em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ortadaki alan -->
+  <div id="center">
+    <h1>🌈 Dünyanın En Eğlenceli Brat Sitesi 🌈</h1>
+    <div class="joke" onclick="newJoke()">😂 Bana tıkla şaka değişsin 😂</div>
+  </div>
+
+  <script>
+    // Arka plana sürekli EFE yazısı ekle
+    function spawnEFE() {
+      const efe = document.createElement("div");
+      efe.className = "efe";
+      efe.innerText = "EFE";
+      efe.style.left = Math.random() * 100 + "vw";
+      efe.style.setProperty("--hue", Math.random());
+      efe.style.animationDuration = (5 + Math.random() * 8) + "s";
+      document.body.appendChild(efe);
+
+      setTimeout(() => efe.remove(), 12000);
+    }
+    setInterval(spawnEFE, 500);
+
+    // Mizah cümleleri
+    const jokes = [
+      "Efe neden markete gitmedi? Çünkü raflar onu görünce diz çöktü 🤯",
+      "Efenin gölgesi bile karizmatik 😎",
+      "Efe gülünce wifi sinyali artıyor 📶",
+      "NASA Efe'yi keşif aracı sanıp Mars’a yollamak istedi 🚀",
+      "Efenin kahkahası çamaşır suyundan bile güçlü 🧼",
+      "Efe yürürken asfalt kendi kendine cilalanıyor ✨",
+      "Efenin selfiesi Mona Lisa'nın moralini bozdu 🎨",
+      "Efe çay karıştırırken Karadeniz dalgalanıyor 🌊",
+      "Efenin ayakkabısı çıkınca yerçekimi tatilde 🪐",
+      "Google bile Efe’yi arıyor 🔍"
+    ];
+
+    function newJoke() {
+      const jokeDiv = document.querySelector(".joke");
+      const random = jokes[Math.floor(Math.random() * jokes.length)];
+      jokeDiv.innerText = random;
+    }
+  </script>
+</body>
+</html>
